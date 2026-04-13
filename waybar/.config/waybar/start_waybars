@@ -1,0 +1,36 @@
+#!/usr/bin/env fish
+
+pkill waybar
+sleep 0.3
+
+# Read preferred monitor from hyprland config
+set mainMonitor (grep '^\$mainMonitor' "$HOME/.config/hypr/config/defaults.conf" | awk '{print $3}')
+
+# Use mainMonitor if it's connected, otherwise fall back to id=0
+if test "$mainMonitor" != ""
+    set primary $mainMonitor
+else
+    set primary (hyprctl monitors -j | python3 -c "
+import sys, json, os
+monitors = json.load(sys.stdin)
+main = os.environ.get('MAIN_MONITOR', '')
+match = next((m for m in monitors if m['name'] == main), None)
+if match:
+    print(match['name'])
+else:
+    print(sorted(monitors, key=lambda m: m['id'])[0]['name'])
+" MAIN_MONITOR="$mainMonitor")
+end
+
+# Top bar — always on primary monitor
+jq --arg m "$primary" '. + {output: [$m]}' "$HOME/.config/waybar/config" > /tmp/waybar-config.json
+waybar --config=/tmp/waybar-config.json &; disown
+
+# Dock:
+#   entry[0] — with systeminfo — on primary monitor
+#   entry[1] — taskbar only   — on all other monitors
+jq --arg m "$primary" '[
+    .[0] + {output: $m},
+    .[1] + {output: "!" + $m}
+]' "$HOME/.config/waybar/config-dock" > /tmp/waybar-dock.json
+waybar --config=/tmp/waybar-dock.json &; disown

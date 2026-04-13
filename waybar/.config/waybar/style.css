@@ -1,0 +1,153 @@
+@import "theme.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "IBM Plex Mono", "JetBrainsMono Nerd Font", monospace;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar.top {
+    border-bottom: 0.5px solid #fffff0;
+    background: @background;
+}
+window#waybar.bottom {
+    border-top: 0.5px solid #fffff0;
+    background: @background;
+}
+
+window#waybar box:first-child {
+    margin-left: 5px;
+}
+
+window#waybar box:last-child {
+    margin-right: 5px;
+}
+
+#workspaces button {
+    padding: 0px 5px;
+    margin: 5px 3px;
+    border-radius: 10px;
+    color: #2f354a;
+    background-color: @inactive;
+    transition: all 0.3s ease-in-out;
+    border: 1px solid @transperent;
+}
+
+#workspaces button.active,
+#workspaces button:hover {
+    color: @inactive;
+    background-color: @active;
+    border-radius: 10px;
+    min-width: 50px;
+    background-size: 400% 400%;
+    transition: all 0.3s ease-in-out;
+}
+
+#workspaces button:hover {
+    border: 1px solid @border;
+}
+
+#workspaces button.urgent {
+    background-color: @yellow;
+    color: #2f354a;
+    min-width: 40px;
+    background-size: 300% 300%;
+}
+
+#custom-spotify,
+#clock,
+#custom-weather,
+#custom-storage,
+#memory,
+#cpu,
+#custom-gpu-usage,
+#pulseaudio,
+#network,
+#bluetooth,
+#temperature,
+#battery {
+    background-color: @transperent;
+    color: @inactive;
+
+    margin: 0 0 0 0;
+    padding: 0px 7px 0px 7px;
+}
+
+#workspaces,
+#custom-spotify,
+#info,
+#systeminfo,
+#devices,
+#connections,
+#tray,
+#power {
+    background-color: @alt-background;
+    color: @inactive;
+
+    margin: 8px 5px;
+    border-radius: 18px;
+}
+#workspaces {
+    border-radius: 14px;
+    padding: 0px 3px;
+}
+
+#info > :first-child *,
+#systeminfo > :first-child *,
+#devices > :first-child *,
+#connections > :first-child * {
+    border-top-left-radius: 18px;
+    border-bottom-left-radius: 18px;
+    padding-left: 7px;
+}
+
+
+#tray * {
+    padding: 9px;
+}
+#power * {
+    padding: 0px 13px;
+    border-radius: 18px;
+    font-family: "IBM Plex Mono", "Fira Code", FontAwesome;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#info > :last-child *,
+#systeminfo > :last-child *,
+#devices > :last-child *,
+#connections > :last-child *{
+    border-top-right-radius: 18px;
+    border-bottom-right-radius: 18px;
+    padding-right: 7px;
+}
+
+#custom-spotify.paused,
+#systeminfo .warning,
+#tray > .needs-attention {
+    background: @yellow;
+    color: #000000;
+}
+
+#systeminfo .critical,
+#pulseaudio:not(.microphone).muted,
+#pulseaudio.microphone.source-muted,
+#submap {
+    background: @red;
+    color: #000000;
+}
+
+#systeminfo *:hover,
+#devices *:hover,
+#connections *:hover,
+#tray *:hover,
+#power *:hover,
+#taskbar *:hover {
+    background: @alt-background-hover;
+    color: @inactive;
+    border-radius: 18px;
+    transition: none;
+}

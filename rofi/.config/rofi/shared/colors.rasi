@@ -1,0 +1,10 @@
+* {
+    background:rgba(64,61,60,1);
+    background-alt: rgba(28,25,25,1);
+    border:rgba(197, 105, 0, 1);
+    foreground:rgba(211,203,189,1);
+    selected:rgb(69,111,116);
+    selected-alt:   #0051ffff;
+    active:         #7300ffff;
+    urgent:         #fb8c00;
+}

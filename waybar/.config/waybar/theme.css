@@ -1,0 +1,12 @@
+@define-color transperent rgba(0, 0, 0, 0);
+
+@define-color background rgba(28, 25, 25, 100);
+@define-color alt-background #403d3c;
+@define-color alt-background-hover #6b5f5a;
+@define-color border #eb5937;
+
+@define-color active #456f74;
+@define-color inactive #d3cbbd;
+
+@define-color red #f38ba8;
+@define-color yellow #f9e2af;

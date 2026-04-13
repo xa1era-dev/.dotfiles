@@ -1,0 +1,213 @@
+{
+	"layer": "top",
+	"position": "top",
+	"mode": "dock",
+	"height": 40,
+	"reload_style_on_change": true,
+	"gtk-layer-shell": true,
+	"output": [
+		"DP-5",
+		"DP-6"
+	],
+	"modules-left": [
+		"hyprland/workspaces",
+		"custom/spotify"
+	],
+	"modules-center": [
+		"group/info"
+	],
+	"modules-right": [
+		"group/devices",
+		"group/connections",
+		"tray",
+		"group/power"
+	],
+	"hyprland/workspaces": {
+		"format": "{name}{icon}",
+		"all-outputs": true,
+		"format-icons": {
+			"urgent": "  ",
+			"default": "",
+			"empty": ""
+		}
+	},
+	"custom/spotify": {
+		"format": "{}",
+		"return-type": "json",
+		"exec": "$HOME/.config/waybar/modules/mediaplayer.py",
+		"on-click": "playerctl play-pause",
+		"on-click-right": "$HOME/.config/waybar/modules/mediaplayer-select.sh",
+		"on-scroll-up": "playerctl next",
+		"on-scroll-down": "playerctl previous",
+		"max-length": 35
+	},
+	"group/info": {
+		"orientation": "horizontal",
+		"modules": [
+			"clock",
+			"custom/weather",
+			"hyprland/submap"
+		]
+	},
+	"group/devices": {
+		"orientation": "horizontal",
+		"modules": [
+			"pulseaudio",
+			"pulseaudio#microphone",
+			"temperature",
+			"battery"
+		]
+	},
+	"group/connections": {
+		"orientation": "horizontal",
+		"modules": [
+			"network",
+			"bluetooth"
+		]
+	},
+	"group/power": {
+		"orientation": "horizontal",
+		"modules": [
+			"hyprland/language",
+			"custom/power_btn"
+		]
+	},
+	"clock": {
+		"interval": 1,
+		"format": "  {:L%a %d.%m.%y \n 󰥔 %H:%M:%S}",
+		"locale": "ru_RU.UTF-8",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "month",
+			"mode-mon-col": 3,
+			"weeks-pos": "left",
+			"on-scroll": 1,
+			"format": {
+				"months": "<span color='#ffead3'><b>{}</b></span>",
+				"days": "<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks": "<span color='#99ffdd'><b>{}</b></span>",
+				"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+				"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+			}
+		}
+	},
+	"custom/weather": {
+		"format": "{text}",
+		"return-type": "json",
+		"interval": 900,
+		"exec": "$HOME/.config/waybar/modules/weather.sh",
+		"exec-if": "ping -c1 wttr.in",
+		"min-length": 5
+	},
+	"hyprland/submap": {
+		"format": "  ✌️ {}",
+		"tooltip": false
+	},
+	"pulseaudio": {
+		"format": "{icon}  {volume}%",
+		"tooltip": true,
+		"format-muted": " mute",
+		"on-click": "pavucontrol",
+		"on-click-right": "pamixer -t",
+		"on-scroll-up": "pamixer -i 5",
+		"on-scroll-down": "pamixer -d 5",
+		"scroll-step": 5,
+		"format-icons": {
+			"headphone": "",
+			"hands-free": "",
+			"headset": "",
+			"phone": "",
+			"portable": "",
+			"car": "",
+			"default": [
+				"",
+				"",
+				""
+			]
+		}
+	},
+	"pulseaudio#microphone": {
+		"format": "{format_source}",
+		"format-source": " {volume}%",
+		"format-source-muted": " mute",
+		"on-click": "pavucontrol -t 4",
+		"on-click-right": "pamixer --default-source -t",
+		"on-scroll-up": "pamixer --default-source -i 5",
+		"on-scroll-down": "pamixer --default-source -d 5",
+		"scroll-step": 5
+	},
+	"temperature": {
+		"thermal-zone": 1,
+		"interval": 4,
+		"critical-threshold": 80,
+		"format-critical": "  {temperatureC}°C",
+		"format": "{icon} {temperatureC}°C",
+		"format-icons": [
+			"",
+			"",
+			""
+		],
+		"on-click": "xsensors"
+	},
+	"battery": {
+		"interval": 2,
+		"states": {
+			"good": 95,
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": " {capacity}%",
+		"format-plugged": " {capacity}%",
+		"format-icons": [
+			"",
+			"",
+			"",
+			"",
+			""
+		]
+	},
+	"network": {
+		"format-wifi": " {essid} ({signalStrength}%)",
+		"format-ethernet": "",
+		"format-linked": "{ifname} (No IP) ",
+		"format": "",
+		"format-disconnected": "",
+		"on-click-middle": "kitty -e nmtui",
+		"format-alt": "{ifname}: {ipaddr}/{cidr}",
+		"on-click": "wl-copy $(ip address show up scope global | grep inet | head -n1 | cut -d/ -f 1 | tr -d [:space:] | cut -c5-)",
+		"on-click-right": "wl-copy $(ip address show up scope global | grep inet6 | head -n1 | cut -d/ -f 1 | tr -d [:space:] | cut -c6-)",
+		"tooltip-format": " {bandwidthUpBits}  {bandwidthDownBits}\n{ifname}\n{ipaddr}/{cidr}\n",
+		"tooltip-format-wifi": " {essid} {frequency}MHz\nStrength: {signaldBm}dBm ({signalStrength}%)\nIP: {ipaddr}/{cidr}\n {bandwidthUpBits}  {bandwidthDownBits}",
+		"interval": 10
+	},
+	"bluetooth": {
+		"format": "  ",
+		"format-disabled": "  ",
+		"format-connected": " {num_connections}",
+		"tooltip-format": "{device_alias}",
+		"tooltip-format-connected": " {device_enumerate}",
+		"tooltip-format-enumerate-connected": "{device_alias}",
+		"on-click": "rfkill toggle bluetooth",
+		"on-click-right": "blueman-manager"
+	},
+	"tray": {
+		"icon-size": 16,
+		"spacing": 0,
+		"show-passive-items": true
+	},
+	"hyprland/language": {
+		"format": "{}",
+		"format-ru": "RU",
+		"format-en": "US"
+	},
+	"custom/power_btn": {
+		"format": "{icon}",
+		"format-icons": [
+			""
+		],
+		"on-click": "~/.config/waybar/modules/power_menu.sh",
+		"tooltip-format": "Меню питания",
+		"tooltip": true
+	}
+}
